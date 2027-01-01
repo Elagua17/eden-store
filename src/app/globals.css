@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-eden-white: #FFFFFF;
+  --color-eden-crudo: #F5F3EE;
+  --color-eden-stone: #EAE8E3;
+  --color-eden-stone-dark: #D6D4CE;
+  --color-eden-black: #111111;
+  --color-eden-charcoal: #4A4A4A;
+  --color-eden-camel: #C99A49;
+  --color-eden-forest: #223D30;
+
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #FFFFFF;
+  color: #111111;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #FFFFFF;
+  color: #111111;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #111111;
+  color: #F5F3EE;
+}
+
+/* Editorial thin scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F3EE;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D6D4CE;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #111111;
+}
+
+@keyframes slowZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.07);
+  }
+}
+
+.animate-slow-zoom {
+  animation: slowZoom 18s ease-out forwards;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #EAE8E3 25%, #F5F3EE 50%, #EAE8E3 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite linear;
+}
